@@ -149,6 +149,7 @@ dialog{border:0;border-radius:var(--r);background:var(--solid);color:var(--ink);
 @media(max-width:380px){.hrow{gap:3px}.hrow .field{padding-inline:10px;font-size:15px}.hrow .round{width:38px}.pill{padding:0 12px;font-size:14px}.seg button{padding:0 9px;font-size:14px}.dates{font-size:15px}}
 @media(max-width:859px) and (max-height:640px){#main.today{overflow-y:auto;pointer-events:auto}.todaypage{height:auto;grid-template-rows:auto 420px auto}}
 @keyframes miss{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.miss{animation:miss .16s 2;border-radius:14px}.field.miss:placeholder-shown{box-shadow:inset 0 0 0 2px var(--acc)}
+.signed{background:var(--card);border-radius:18px;padding:14px 16px}.signed p{font-size:15px;line-height:1.5}.signed svg{display:inline-block;width:18px;height:18px;vertical-align:-3px;color:var(--acc)}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 @media(max-width:380px),(min-width:860px) and (max-width:940px){.settings .seg button{padding:0 6px;font-size:13px}}
 
@@ -740,7 +741,7 @@ const Account = (() => {
   const leave = async () => { mark(false); Store.detach(true); if (lib) await lib.au.signOut(lib.auth).catch(() => 0); };
   const enter = async () => {
     try { if (!lib) await open(); const p = new lib.au.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await lib.au.signInWithPopup(lib.auth, p); }
-    catch (e) { const c = e && e.code || ''; if (/popup-closed|cancelled-popup/.test(c)) return; UI.toast(/popup-blocked/.test(c) ? 'The Google window was blocked. Allow pop-ups for this page and try again.' : /unauthorized-domain/.test(c) ? 'This web address is not on the list of authorised domains in Firebase yet.' : /operation-not-allowed|configuration-not-found/.test(c) ? 'Google sign-in is not turned on in Firebase yet.' : navigator.onLine ? `Sign-in did not work${c ? ` (${c})` : ''}. Try again in a moment.` : 'You are offline. Sign in when you are back online.'); }
+    catch (e) { const c = e && e.code || ''; if (/cancelled-popup/.test(c)) return; if (/popup-closed/.test(c)) return UI.toast('The Google window closed before sign-in finished. Try again.'); UI.toast(/popup-blocked/.test(c) ? 'The Google window was blocked. Allow pop-ups for this page and try again.' : /unauthorized-domain/.test(c) ? 'This web address is not on the list of authorised domains in Firebase yet.' : /operation-not-allowed|configuration-not-found/.test(c) ? 'Google sign-in is not turned on in Firebase yet.' : navigator.onLine ? `Sign-in did not work${c ? ` (${c})` : ''}. Try again in a moment.` : 'You are offline. Sign in when you are back online.'); }
   };
   return { can, warm: () => { if (can) open().catch(() => 0); }, resume: () => { if (can && marked()) open().catch(() => 0); }, enter, leave, get email() { return user ? user.email : ''; }, get state() { return state; } };
 })();
@@ -894,11 +895,19 @@ const PAGES = {
   /* ---------- first visit ---------- */
   welcome() {
     Account.warm(); draft ||= { name: S.name, word: S.word, habits: habits().map(h => ({ ...h })) };
-    return `<div class="welcome"><section class="glass"><h1>Your year is a balloon ride</h1><p>Tick a habit and its stripes fill with colour. The burner fires, and you climb.</p><div class="two2"><label>My name<input class="field" id="w-name" data-i="d-name" maxlength="40" value="${esc(draft.name)}" placeholder="Your name" autocomplete="given-name"></label><label>My word for ${YEAR}<input class="field" id="w-word" data-i="d-word" maxlength="24" value="${esc(draft.word)}"></label></div><div><label style="display:block;margin-bottom:6px">My habits</label><div id="hrows" class="col" style="gap:7px">${habitRows()}</div></div><div class="row wrap"><button class="btn" data-a="takeoff" data-k="takeoff">${ic('balloon')}Take off</button><button class="btn two" data-a="sample">Look around a sample year</button></div>${Account.can ? `<div class="row wrap"><span class="soft sm">Already have a planner?</span><button class="quiet" data-a="signin" data-k="signin">${ic('google-logo')}Sign in with Google</button></div>` : ''}</section><div class="slot" style="min-height:min(68vh,560px)"></div></div>`;
+    return `<div class="welcome"><section class="glass"><h1>Your year is a balloon ride</h1><p>Tick a habit and its stripes fill with colour. The burner fires, and you climb.</p><div id="w-top" role="status">${firstAccount(true)}</div><div class="two2"><label>My name<input class="field" id="w-name" data-i="d-name" maxlength="40" value="${esc(draft.name)}" placeholder="Your name" autocomplete="given-name"></label><label>My word for ${YEAR}<input class="field" id="w-word" data-i="d-word" maxlength="24" value="${esc(draft.word)}"></label></div><div><label style="display:block;margin-bottom:6px">My habits</label><div id="hrows" class="col" style="gap:7px">${habitRows()}</div></div><div class="row wrap"><button class="btn" data-a="takeoff" data-k="takeoff">${ic('balloon')}Take off</button><button class="btn two" data-a="sample">Look around a sample year</button></div><div id="w-account">${firstAccount()}</div></section><div class="slot" style="min-height:min(68vh,560px)"></div></div>`;
   }
 };
 
 /* ============ where the planner is saved ============ */
+const firstAccount = top => { /* signed out: a button under the form; signed in: a note at the top */
+  if (!Account.can || !top !== (Account.state === 'out')) return ''; const who = `<b style="overflow-wrap:anywhere">${esc(Account.email)}</b>`, other = `<button class="quiet" data-a="signin" data-k="signin" style="margin-left:-10px">${ic('google-logo')}Use another account</button>`, note = (t, b = '') => `<div class="signed"><p>${t}</p>${b}</div>`;
+  if (Account.state === 'out') return `<div class="row wrap"><span class="soft sm">Already have a planner?</span><button class="quiet" data-a="signin" data-k="signin">${ic('google-logo')}Sign in with Google</button></div>`;
+  if (Account.state === 'joining') return note(`Signed in as ${who}. Looking for your planner. If this takes more than a few seconds, check your connection.`);
+  if (Account.state === 'denied') return note(`${who} may not use this database. Sign in with the account named in your database rules.`, other);
+  if (Store.status === 'here') return note(`Signed in as ${who}, but the database cannot be reached right now. You can still take off. Your planner is kept on this device and sent later.`, other);
+  return note(`${ic('check')} You are signed in as ${who}. There is no planner in this account yet, so fill in the boxes below and press <b>Take off</b>. It saves to your database.`, other);
+};
 const accountCard = () => {
   const st = Store.status, say = t => `<p class="soft sm">${t}</p>`, plain = say('Everything saves by itself in this browser, on this device. Download a backup now and then.');
   if (mine) return plain; if (!Account.can) return st === 'here' ? plain : say(st === 'full' ? 'Your cloud copy is full. Remove a photo from the vision board.' : 'Everything saves by itself in this browser and in your private cloud copy, so your phone and computer match.');
@@ -948,7 +957,7 @@ const UI = {
   toast(text, label, act) { const t = document.createElement('div'); t.className = 'toast'; const s = document.createElement('span'); s.textContent = text; t.append(s); if (label) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.onclick = () => { t.remove(); act(); }; t.append(b); } const box = $('#toasts'); while (box.children.length > 1) box.firstChild.remove(); box.append(t); setTimeout(() => t.remove(), label ? 8000 : 4600); },
   dialog(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }, close() { if (dlg.open) dlg.close(); },
   ask(title, text, yes, act) { UI.dialog(`<h2>${title}</h2><p>${text}</p><div class="foot"><button class="btn two" data-a="close">Cancel</button><button class="btn" id="yes">${yes}</button></div>`); $('#yes').onclick = () => { UI.close(); act(); }; },
-  account() { if (P === 'preferences') swap('#account', accountCard()); },
+  account() { if (P === 'preferences') swap('#account', accountCard()); if (P === 'welcome') { swap('#w-account', firstAccount()); swap('#w-top', firstAccount(true)); if (Account.state !== 'out') main.scrollTop = 0; } },
   twoPlanners(name, when, act) {
     let side = ''; UI.dialog(`<h2>You have two planners</h2><p>Your account already holds ${name ? esc(name) + '’s' : 'a'} planner, last changed ${new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}. This device has a different one. Keep one of them; the other is replaced.</p><button class="quiet" data-a="backup" style="align-self:start">${ic('download-simple')}Download this device’s planner first</button><div class="foot" style="flex-wrap:wrap"><button class="btn two" id="side-here">Keep this device’s</button><button class="btn" id="side-cloud">Keep my account’s</button></div>`);
     $('#side-here').onclick = () => { side = 'here'; UI.close(); }; $('#side-cloud').onclick = () => { side = 'cloud'; UI.close(); }; dlg.addEventListener('close', () => act(side), { once: true });
