@@ -10,6 +10,10 @@ Download `index.html` and open it in a browser. It is one file and works without
 - Use **Settings > Download backup** now and then. **Load backup** brings it back, or moves it to another device.
 - Clearing the browser's site data deletes the planner, so keep a backup.
 
+## Install it as an app
+
+Open https://planner2027.virney.com and choose **Install** in the Chrome or Edge menu, or **Add to Home Screen** in Safari on iPhone. The balloon logo comes from `icons/`, and `site.webmanifest` holds the app's name and icons. The app needs the internet to open.
+
 ## Phone and laptop in step
 
 The hosted planner can also save to your own free Firebase database.
