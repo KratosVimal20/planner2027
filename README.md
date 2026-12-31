@@ -10,6 +10,15 @@ Download `index.html` and open it in a browser. It is one file and works without
 - Use **Settings > Download backup** now and then. **Load backup** brings it back, or moves it to another device.
 - Clearing the browser's site data deletes the planner, so keep a backup.
 
+## Phone and laptop in step
+
+The hosted planner can also save to your own free Firebase database.
+
+- Sign in with Google under **Settings > Your data**, or on the first screen of a new device.
+- The database holds one document per month and one per image, under `planners/<your user id>/parts`.
+- `firestore.rules` allows only one Google account. Put your address in place of `YOUR_GMAIL_ADDRESS` in the Firebase console, not in this public repository.
+- The web config in `index.html` only identifies the project. The rules are what keep the data private.
+
 ## Pages
 
 Today, Calendar, Health, Goals, Money, Vision board, Year in balloons, Monthly reset and Settings.

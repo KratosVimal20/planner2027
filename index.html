@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>2027 sky planner</title>
 <meta name="claude:search" content="A planner for 2027 where each day is a hot-air balloon that climbs as habits are ticked. Has a habit page, calendar, health tracking, goals, a savings jar with budgets and bills, a vision board, a year of 365 balloons and a monthly reset. Painted storybook landscape with sunrise, day, sunset and night skies. Also known as a habit tracker, year planner or life planner.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3c15 0 23 10 23 21 0 12-11 18-16 25H25C20 42 9 36 9 24 9 13 17 3 32 3Z' fill='%23ff6b4a'/%3E%3Cpath d='M32 3c7 0 9 10 9 21 0 12-4 18-5 25h-8c-1-7-5-13-5-25C23 13 25 3 32 3Z' fill='%23fff1dc'/%3E%3Crect x='25' y='53' width='14' height='9' rx='2' fill='%23a5652c'/%3E%3C/svg%3E">
 <style>
@@ -132,6 +133,7 @@ dialog{border:0;border-radius:var(--r);background:var(--solid);color:var(--ink);
 
 @media(max-width:1240px) and (min-width:860px){#app{grid-template-columns:188px minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr) 300px}.yeargrid{grid-template-columns:repeat(3,minmax(0,1fr))}.moneygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-streak{display:none}.focus{gap:16px}.journal{grid-template-columns:minmax(0,1fr) 268px}}
 @media(min-width:860px) and (max-height:720px){.deckbody{height:150px}.deck{padding:10px 14px 12px}.deck>header{margin-bottom:9px}.dial{width:146px;height:146px}#side nav button{min-height:38px}.hello h1{font-size:clamp(34px,4.4vw,52px)}}
+@media(max-width:1240px){.settings .seg button{padding:0 9px;font-size:14px}}
 @media(max-width:859px){
 :root{--r:22px}body{font-size:16px}.desk{display:none!important}.phone{display:inline-grid}.pill.phone{display:inline-flex}
 #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#side{display:none}
@@ -148,6 +150,7 @@ dialog{border:0;border-radius:var(--r);background:var(--solid);color:var(--ink);
 @media(max-width:859px) and (max-height:640px){#main.today{overflow-y:auto;pointer-events:auto}.todaypage{height:auto;grid-template-rows:auto 420px auto}}
 @keyframes miss{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.miss{animation:miss .16s 2;border-radius:14px}.field.miss:placeholder-shown{box-shadow:inset 0 0 0 2px var(--acc)}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media(max-width:380px),(min-width:860px) and (max-width:940px){.settings .seg button{padding:0 6px;font-size:13px}}
 
 </style>
 </head>
@@ -238,6 +241,7 @@ const ICONS = {
   'path': 'M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z',
   'arrow-elbow-down-left': 'M200,32V176a8,8,0,0,1-8,8H67.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48a8,8,0,0,1,11.32,11.32L67.31,168H184V32a8,8,0,0,1,16,0Z',
   'arrows-out-simple': 'M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z',
+  'google-logo': 'M224,128a96,96,0,1,1-21.95-61.09,8,8,0,1,1-12.33,10.18A80,80,0,1,0,207.6,136H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128Z',
   'palette': 'M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z',
   'copy': 'M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z'
 };
@@ -655,24 +659,39 @@ const Store = (() => {
   const put = (k, v) => { if (k === 'core') Object.assign(mine || S, clean({ ...v, days: (mine || S).days, photos: (mine || S).photos })); else if (k[0] === 'm') { const s = mine || S, p = monthKey(+k.slice(1) - 1); for (const d in s.days) if (d.startsWith(p)) delete s.days[d]; Object.assign(s.days, clean({ days: v }).days); } else { const s = mine || S; if (v) Object.assign(s.photos, clean({ photos: { [k.slice(3)]: v } }).photos); else delete s.photos[k.slice(3)]; } };
   const flush = () => { clearTimeout(timer); timer = 0; let ok = true; for (const k of [...dirty]) { try { const v = part(k); if (v === null) localStorage.removeItem(KEY + k); else localStorage.setItem(KEY + k, JSON.stringify({ u: stamp[k], v, y: synced ? 1 : 0 })); dirty.delete(k); } catch (e) { ok = false; dirty.delete(k); } } if (!ok) UI.toast(cloud ? 'This browser is full. Your planner is still saved in your private cloud copy.' : 'This browser’s storage is full, so the last change was not saved. Remove a photo or download a backup.'); return ok; };
   const touch = k => { if (mine) return; stamp[k] = Date.now(); dirty.add(k); if (!timer) timer = setTimeout(flush, 180); up.add(k); push(); };
-  const push = () => { if (!cloud || timer2) return; timer2 = setTimeout(async () => { timer2 = 0; if (busy) return push(); busy = true; status = 'saving'; for (const k of [...up]) { up.delete(k); try { const v = part(k); if (v === null) await cloud.doc(k).delete(); else await cloud.doc(k).set({ u: stamp[k] || 1, v: JSON.stringify(v) }); wait = 400; } catch (e) { if (e && e.code === 'quota_exceeded') { status = 'full'; UI.toast('Your cloud copy is full. Remove a photo from the vision board.'); break; } if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { cloud = null; status = 'here'; break; } up.add(k); wait = Math.min(30000, wait * 3); break; } } busy = false; if (status === 'saving') status = up.size ? 'retry' : 'cloud'; if (up.size && cloud) push(); }, Math.max(900, wait)); };
+  const push = () => { if (!cloud || timer2) return; timer2 = setTimeout(async () => { timer2 = 0; if (busy) return push(); if (!cloud) return; busy = true; status = 'saving'; UI.account(); for (const k of [...up]) { up.delete(k); try { const v = part(k); if (v === null) await cloud.doc(k).delete(); else await cloud.doc(k).set({ u: stamp[k] || 1, v: JSON.stringify(v) }); wait = 400; } catch (e) { if (e && e.code === 'quota_exceeded') { status = 'full'; UI.toast('Your cloud copy is full. Remove a photo from the vision board.'); break; } if (e && e.code === 'invalid-argument') { UI.toast(k[0] === 'p' ? 'One image is too large for your database. It stays on this device.' : 'One part of the planner is too large for your database. It stays on this device.'); continue; } if (e && (e.code === 'permission-denied' || e.code === 'unauthenticated')) { cloud = null; status = 'denied'; break; } if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { cloud = null; status = 'here'; break; } up.add(k); wait = Math.min(30000, wait * 3); break; } } busy = false; if (status === 'saving') status = up.size ? 'retry' : 'cloud'; if (up.size && cloud) push(); UI.account(); }, Math.max(gap, wait)); };
   const load = () => { const raw = { days: {}, photos: {} }; let seen = false; try { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (!key.startsWith(KEY)) continue; const k = key.slice(KEY.length); let o; try { o = JSON.parse(localStorage.getItem(key)); } catch { continue; } if (!o) continue; stamp[k] = o.u; if (k === 'core') { Object.assign(raw, o.v); seen = true; synced = !!o.y; } else if (k[0] === 'm') Object.assign(raw.days, o.v); else if (k.startsWith('ph-')) raw.photos[k.slice(3)] = o.v; } } catch { } S = clean(raw); return seen; };
-  /* The hosted copy keeps a private document per month, so phone and laptop stay in step */
+  /* The cloud copy keeps one private document per month and per image, so phone and laptop stay in step. The newest change wins. */
+  const WITH = 'sky2027-with', known = v => { try { if (v === undefined) return localStorage.getItem(WITH); v ? localStorage.setItem(WITH, v) : localStorage.removeItem(WITH); } catch { } return null; };
+  let off = null, turn = 0, gap = 900;
+  const drop = k => { delete stamp[k]; dirty.delete(k); up.delete(k); try { localStorage.removeItem(KEY + k); } catch { } };
+  const detach = forget => { turn++; if (off) off(); off = null; cloud = null; status = 'here'; up.clear(); if (forget) known(''); };
+  const attach = (col, who, o = {}) => new Promise(done => {
+    detach(); const my = turn; gap = o.gap || 900; let fresh = true, waiting = false, last = null;
+    const take = remote => { let changed = false; for (const k in remote) { if (!/^(core|m\d\d|ph-[\w-]+)$/.test(k)) continue; const u = +remote[k].u || 0, l = stamp[k] || 0; if (u > l) { try { put(k, JSON.parse(remote[k].v)); stamp[k] = u; dirty.add(k); changed = true; } catch { } } else if (u < l) up.add(k); } if (changed) flush(); if (up.size) push(); if (changed) UI.refreshed(); };
+    const settle = side => {
+      const remote = last, s = mine || S; fresh = false; waiting = false; known(who); synced = true;
+      if (side === 'cloud') { for (const k in stamp) drop(k); s.days = {}; s.photos = {}; }
+      if (side === 'here') { const now = Date.now(); for (const k of new Set([...Object.keys(stamp), ...Object.keys(remote)])) { stamp[k] = now; up.add(k); } }
+      cloud = { doc: id => col.doc(id) }; status = 'cloud'; take(remote);
+      const used = new Set((mine || S).board.filter(e => e.t === 'photo').map(e => e.v)); /* an image removed on another device must not come back */
+      for (const k in stamp) if (!remote[k]) { if (k.startsWith('ph-') && !used.has(k.slice(3))) { delete (mine || S).photos[k.slice(3)]; drop(k); } else up.add(k); }
+      if (up.size) push(); done('ok');
+    };
+    off = col.onSnapshot(snap => {
+      if (my !== turn || snap.metadata.fromCache) return; last = {}; for (const d of snap.docs) if (d.data()) last[d.id] = d.data(); if (waiting) return; if (!fresh) return take(last);
+      let core = null; try { core = last.core && JSON.parse(last.core.v); } catch { } const s = mine || S, other = core && core.pid !== s.pid && known() !== who;
+      if (!other) return settle(''); if (!s.started) return settle('cloud'); if (!o.ask) return settle(synced ? '' : 'cloud');
+      waiting = true; UI.twoPlanners(core.name, last.core.u, side => { if (my !== turn) return; side ? settle(side) : done('cancel'); });
+    }, e => { if (my !== turn) return; cloud = null; off = null; status = e && e.code === 'permission-denied' ? 'denied' : 'here'; done(status === 'denied' ? 'denied' : 'lost'); });
+  });
   const connect = async () => {
-    if (!self.claude || !claude.use) return false; let done; const first = new Promise(r => done = r); setTimeout(() => done(false), 9000);
-    (async () => {
-      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), me = user && await user.id(); if (!db || !me) return done(false); const col = db.collection('data/users/' + me); let fresh = true;
-      col.onSnapshot(snap => {
-        if (snap.metadata.fromCache) return; const remote = {}; for (const d of snap.docs) if (d.data()) remote[d.id] = d.data(); let changed = false;
-        if (fresh) { fresh = false; let core = null; try { core = remote.core && JSON.parse(remote.core.v); } catch { } const s = mine || S; if (core && core.pid !== s.pid && !synced) { for (const k in stamp) stamp[k] = 0; s.days = {}; s.photos = {}; } synced = true; cloud = { doc: id => col.doc(id) }; status = 'cloud'; for (const k in stamp) if (stamp[k] && !remote[k]) up.add(k); }
-        for (const k in remote) { if (!/^(core|m\d\d|ph-[\w-]+)$/.test(k)) continue; const u = +remote[k].u || 0, l = stamp[k] || 0; if (u > l) { try { put(k, JSON.parse(remote[k].v)); stamp[k] = u; dirty.add(k); changed = true; } catch { } } else if (u < l) up.add(k); }
-        if (changed) { flush(); } if (up.size) push(); done(true); if (changed) UI.refreshed();
-      }, () => { cloud = null; status = 'here'; done(false); });
-    })().catch(() => done(false)); return first;
+    if (!self.claude || !claude.use) return false; const slow = new Promise(r => setTimeout(() => r(false), 9000));
+    return Promise.race([slow, (async () => { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), me = user && await user.id(); return db && me ? attach(db.collection('data/users/' + me), me) : false; })().catch(() => false)]);
   };
   addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => document.hidden && flush());
   addEventListener('storage', e => { if (e.key && e.key.startsWith(KEY) && !mine) { load(); UI.refreshed(); } });
-  return { load, connect, flush, core: () => touch('core'), day: i => touch('m' + String(monthOf(i) + 1).padStart(2, '0')), photo: id => touch('ph-' + id), all: gone => { touch('core'); for (let m = 1; m < 13; m++) touch('m' + String(m).padStart(2, '0')); for (const id of new Set([...Object.keys(S.photos), ...(gone || [])])) touch('ph-' + id); }, get status() { return status; } };
+  return { load, connect, attach, detach, flush, core: () => touch('core'), day: i => touch('m' + String(monthOf(i) + 1).padStart(2, '0')), photo: id => touch('ph-' + id), all: gone => { touch('core'); for (let m = 1; m < 13; m++) touch('m' + String(m).padStart(2, '0')); for (const id of new Set([...Object.keys(S.photos), ...(gone || [])])) touch('ph-' + id); }, get status() { return status; } };
 })();
 
 /* ============ what the numbers mean ============ */
@@ -702,6 +721,29 @@ function sampleYear() {
   for (let m = 0; m < 8; m++) s.resets[monthKey(m)] = { c: [1, 1, 1, m % 2, 1, 1], q: ['Walking to work and saying no to two things.', 'Checking messages in bed.', 'Protect the first hour of the day.'] }; s.resets[monthKey(8)] = { c: [1, 0, 1, 0, 0, 0], q: ['The new running route by the river.', '', ''] };
   return s;
 }
+
+/* ============ your own database: Google sign-in and Firestore ============ */
+/* The web config is public by design. Who may read or write is decided by firestore.rules. */
+const FIREBASE = null;
+const Account = (() => {
+  const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-', FLAG = 'sky2027-cloud', can = !!FIREBASE && !self.claude && /^https?:$/.test(location.protocol);
+  let lib = null, opening = null, user = null, state = 'out'; const mark = v => { try { v ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG); } catch { } }, marked = () => { try { return !!localStorage.getItem(FLAG); } catch { return false; } };
+  const show = s => { state = s; UI.account(); };
+  const open = () => opening ||= (async () => {
+    const [a, au, fs] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(CDN + n + '.js'))), web = a.initializeApp(FIREBASE), auth = au.getAuth(web), db = fs.getFirestore(web); lib = { au, auth };
+    au.onAuthStateChanged(auth, async u => {
+      user = u; if (!u) { Store.detach(); return show('out'); } mark(true); show('joining');
+      const box = fs.collection(db, 'planners', u.uid, 'parts'), col = { doc: id => { const d = fs.doc(box, id); return { set: v => fs.setDoc(d, v), delete: () => fs.deleteDoc(d) }; }, onSnapshot: (ok, no) => fs.onSnapshot(box, { includeMetadataChanges: true }, ok, no) };
+      const r = await Store.attach(col, u.uid, { ask: true, gap: 1500 }); if (user !== u) return; if (r === 'cancel') return leave(); show(r === 'denied' ? 'denied' : 'in');
+    });
+  })().catch(e => { opening = null; throw e; });
+  const leave = async () => { mark(false); Store.detach(true); if (lib) await lib.au.signOut(lib.auth).catch(() => 0); };
+  const enter = async () => {
+    try { if (!lib) await open(); const p = new lib.au.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await lib.au.signInWithPopup(lib.auth, p); }
+    catch (e) { const c = e && e.code || ''; if (/popup-closed|cancelled-popup/.test(c)) return; UI.toast(/popup-blocked/.test(c) ? 'The Google window was blocked. Allow pop-ups for this page and try again.' : /unauthorized-domain/.test(c) ? 'This web address is not on the list of authorised domains in Firebase yet.' : /operation-not-allowed|configuration-not-found/.test(c) ? 'Google sign-in is not turned on in Firebase yet.' : navigator.onLine ? `Sign-in did not work${c ? ` (${c})` : ''}. Try again in a moment.` : 'You are offline. Sign in when you are back online.'); }
+  };
+  return { can, warm: () => { if (can) open().catch(() => 0); }, resume: () => { if (can && marked()) open().catch(() => 0); }, enter, leave, get email() { return user ? user.email : ''; }, get state() { return state; } };
+})();
 
 /* ============ sounds, made in the browser ============ */
 const Sound = (() => {
@@ -842,18 +884,27 @@ const PAGES = {
 
   /* ---------- settings ---------- */
   preferences() {
-    const segs = (a, cur, list) => `<div class="seg wrap">${list.map(([v, t]) => `<button data-a="${a}" data-v="${v}" data-k="${a}${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`).join('')}</div>`, st = Store.status;
+    const segs = (a, cur, list) => `<div class="seg wrap">${list.map(([v, t]) => `<button data-a="${a}" data-v="${v}" data-k="${a}${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`).join('')}</div>`; if (!mine) Account.warm();
     return `<div class="page">${banner()}${head('Settings')}<div class="settings"><section class="glass card"><h2>You</h2><div class="two2"><label>My name<input class="field" id="set-name" data-i="name" maxlength="40" value="${esc(S.name)}"></label><label>My word for ${YEAR}<input class="field" id="set-word" data-i="word" maxlength="24" value="${esc(S.word)}"></label></div><div class="opt"><span>${plural(habits().length, 'habit')} on your balloon</span><button class="btn two" data-a="edithabits" data-k="edith">${ic('pencil-simple')}Edit habits</button></div></section>
       <section class="glass card"><h2>Look and sound</h2><div class="opt"><span>Sky</span>${segs('sky', S.mood, SKIES.map(s => [s[0], s[2].replace('Follow the clock', 'Clock')]))}</div><div class="opt"><span>Sounds</span>${segs('sound', S.sound, [[true, 'On'], [false, 'Off']])}</div><div class="opt"><span>Calm version, no motion</span>${segs('calm', S.calm, [['auto', 'Follow device'], ['on', 'On'], ['off', 'Off']])}</div></section>
       <section class="glass card"><h2>Daily goals</h2><div class="two2"><label>Glasses of water<input class="field" id="aim-w" type="number" min="1" max="20" data-i="aim" data-v="w" value="${S.aim.w}"></label><label>Hours of sleep<input class="field" id="aim-s" type="number" min="3" max="12" step=".5" data-i="aim" data-v="s" value="${S.aim.s}"></label><label>Steps<input class="field" id="aim-st" type="number" min="500" max="60000" step="500" data-i="aim" data-v="st" value="${S.aim.st}"></label><label>Currency<select class="field" id="set-cur" data-c="cur">${Object.keys(CURRENCIES).map(c => `<option ${c === S.cur ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div></section>
-      <section class="glass card"><h2>Your data</h2><p class="soft sm">${st === 'here' ? 'Everything saves by itself in this browser, on this device. Download a backup now and then.' : st === 'full' ? 'Your cloud copy is full. Remove a photo from the vision board.' : 'Everything saves by itself in this browser and in your private cloud copy, so your phone and computer match.'}</p><div class="row wrap"><button class="btn" data-a="backup" data-k="backup">${ic('download-simple')}Download backup</button><button class="btn two" data-a="restore" data-k="restore">${ic('upload-simple')}Load backup</button></div><input type="file" id="backup-in" accept=".json,application/json" hidden><div class="row wrap">${mine ? '<button class="btn two" data-a="endsample">Leave the sample year</button>' : `<button class="btn two" data-a="sample" data-k="sample">${ic('balloon')}See a sample year</button>`}<button class="quiet" data-a="wipe" data-k="wipe">${ic('trash')}Start over</button></div></section></div></div>`;
+      <section class="glass card"><h2>Your data</h2><div id="account" class="col">${accountCard()}</div><div class="row wrap"><button class="btn" data-a="backup" data-k="backup">${ic('download-simple')}Download backup</button><button class="btn two" data-a="restore" data-k="restore">${ic('upload-simple')}Load backup</button></div><input type="file" id="backup-in" accept=".json,application/json" hidden><div class="row wrap">${mine ? '<button class="btn two" data-a="endsample">Leave the sample year</button>' : `<button class="btn two" data-a="sample" data-k="sample">${ic('balloon')}See a sample year</button>`}<button class="quiet" data-a="wipe" data-k="wipe">${ic('trash')}Start over</button></div></section></div></div>`;
   },
 
   /* ---------- first visit ---------- */
   welcome() {
-    draft ||= { name: S.name, word: S.word, habits: habits().map(h => ({ ...h })) };
-    return `<div class="welcome"><section class="glass"><h1>Your year is a balloon ride</h1><p>Tick a habit and its stripes fill with colour. The burner fires, and you climb.</p><div class="two2"><label>My name<input class="field" id="w-name" data-i="d-name" maxlength="40" value="${esc(draft.name)}" placeholder="Your name" autocomplete="given-name"></label><label>My word for ${YEAR}<input class="field" id="w-word" data-i="d-word" maxlength="24" value="${esc(draft.word)}"></label></div><div><label style="display:block;margin-bottom:6px">My habits</label><div id="hrows" class="col" style="gap:7px">${habitRows()}</div></div><div class="row wrap"><button class="btn" data-a="takeoff" data-k="takeoff">${ic('balloon')}Take off</button><button class="btn two" data-a="sample">Look around a sample year</button></div></section><div class="slot" style="min-height:min(68vh,560px)"></div></div>`;
+    Account.warm(); draft ||= { name: S.name, word: S.word, habits: habits().map(h => ({ ...h })) };
+    return `<div class="welcome"><section class="glass"><h1>Your year is a balloon ride</h1><p>Tick a habit and its stripes fill with colour. The burner fires, and you climb.</p><div class="two2"><label>My name<input class="field" id="w-name" data-i="d-name" maxlength="40" value="${esc(draft.name)}" placeholder="Your name" autocomplete="given-name"></label><label>My word for ${YEAR}<input class="field" id="w-word" data-i="d-word" maxlength="24" value="${esc(draft.word)}"></label></div><div><label style="display:block;margin-bottom:6px">My habits</label><div id="hrows" class="col" style="gap:7px">${habitRows()}</div></div><div class="row wrap"><button class="btn" data-a="takeoff" data-k="takeoff">${ic('balloon')}Take off</button><button class="btn two" data-a="sample">Look around a sample year</button></div>${Account.can ? `<div class="row wrap"><span class="soft sm">Already have a planner?</span><button class="quiet" data-a="signin" data-k="signin">${ic('google-logo')}Sign in with Google</button></div>` : ''}</section><div class="slot" style="min-height:min(68vh,560px)"></div></div>`;
   }
+};
+
+/* ============ where the planner is saved ============ */
+const accountCard = () => {
+  const st = Store.status, say = t => `<p class="soft sm">${t}</p>`, plain = say('Everything saves by itself in this browser, on this device. Download a backup now and then.');
+  if (mine) return plain; if (!Account.can) return st === 'here' ? plain : say(st === 'full' ? 'Your cloud copy is full. Remove a photo from the vision board.' : 'Everything saves by itself in this browser and in your private cloud copy, so your phone and computer match.');
+  if (Account.state === 'out') return say('Everything saves by itself in this browser. Sign in to keep it in your own database too, so your phone and computer match.') + `<div class="row wrap"><button class="btn" data-a="signin" data-k="signin">${ic('google-logo')}Sign in with Google</button></div>`;
+  const denied = Account.state === 'denied' || st === 'denied', off = `<div class="row wrap"><span class="sm grow" style="overflow-wrap:anywhere">${esc(Account.email)}</span><button class="btn two" data-a="signout" data-k="signout">Sign out</button></div>`;
+  return say(denied ? 'This Google account may not use this database, so changes are saved on this device only. Sign in with the account named in your database rules.' : Account.state === 'joining' ? 'Opening your planner.' : !navigator.onLine ? 'You are offline. Changes are saved here and sent when you are back online.' : st === 'saving' || st === 'retry' ? 'Saving to your database.' : st === 'here' ? 'Your database cannot be reached right now. Changes are saved on this device.' : 'All changes are saved in this browser and in your database.') + off;
 };
 
 /* ============ the panel at the bottom of Today ============ */
@@ -897,6 +948,11 @@ const UI = {
   toast(text, label, act) { const t = document.createElement('div'); t.className = 'toast'; const s = document.createElement('span'); s.textContent = text; t.append(s); if (label) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.onclick = () => { t.remove(); act(); }; t.append(b); } const box = $('#toasts'); while (box.children.length > 1) box.firstChild.remove(); box.append(t); setTimeout(() => t.remove(), label ? 8000 : 4600); },
   dialog(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }, close() { if (dlg.open) dlg.close(); },
   ask(title, text, yes, act) { UI.dialog(`<h2>${title}</h2><p>${text}</p><div class="foot"><button class="btn two" data-a="close">Cancel</button><button class="btn" id="yes">${yes}</button></div>`); $('#yes').onclick = () => { UI.close(); act(); }; },
+  account() { if (P === 'preferences') swap('#account', accountCard()); },
+  twoPlanners(name, when, act) {
+    let side = ''; UI.dialog(`<h2>You have two planners</h2><p>Your account already holds ${name ? esc(name) + '’s' : 'a'} planner, last changed ${new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}. This device has a different one. Keep one of them; the other is replaced.</p><button class="quiet" data-a="backup" style="align-self:start">${ic('download-simple')}Download this device’s planner first</button><div class="foot" style="flex-wrap:wrap"><button class="btn two" id="side-here">Keep this device’s</button><button class="btn" id="side-cloud">Keep my account’s</button></div>`);
+    $('#side-here').onclick = () => { side = 'here'; UI.close(); }; $('#side-cloud').onclick = () => { side = 'cloud'; UI.close(); }; dlg.addEventListener('close', () => act(side), { once: true });
+  },
   later: false, refreshed() { if (document.activeElement?.matches?.('input,textarea,select') || dlg.open) { UI.later = true; return; } UI.later = false; memo = null; if (!S.started && P !== 'welcome') P = 'welcome'; else if (S.started && P === 'welcome' && !mine) { P = 'today'; draft = null; V = today(); } applyMood(); render(); }
 };
 document.addEventListener('focusout', () => { if (UI.later) setTimeout(() => UI.later && UI.refreshed(), 60); });
@@ -1025,7 +1081,8 @@ const ACT = {
   hcolor: d => { nextColor(draft.habits, +d.v); rowsAgain(); }, hup: d => { const l = draft.habits, i = +d.v; if (i) [l[i - 1], l[i]] = [l[i], l[i - 1]]; rowsAgain(); }, hdel: d => { if (draft.habits.length > 1) draft.habits.splice(+d.v, 1); rowsAgain(); }, hadd: () => { const l = draft.habits; if (l.length < 8) l.push({ id: uid(), n: '', c: [0, 1, 2, 3, 4, 5, 6, 7].find(c => !l.some(h => h.c === c)) ?? 0, off: false }); rowsAgain(); $(`#hn${l.length - 1}`)?.focus(); },
   takeoff: () => { S.name = draft.name.trim(); S.word = draft.word.trim(); if (!takeHabits()) return; if (S.word && !S.board.length) S.board = [{ id: uid(), t: 'word', x: 380, y: 240, r: -3, s: 1.6, c: 1, v: S.word }]; S.started = true; draft = null; Store.core(); Store.flush(); Sound.tick(0); Balloon.fire(); Balloon.top(1.6); Scene.camera(.3); $('.welcome .glass').style.cssText = 'opacity:0;transition:opacity .4s'; setTimeout(() => { V = today(); go('today', { top: 1, now: true }); }, calm() ? 0 : 1300); },
   sample: () => { if (mine) return; Store.flush(); mine = S; S = sampleYear(); memo = null; draft = null; V = today(); tab = 'habits'; show = 'all'; applyMood(); go('today', { top: 1, now: true }); UI.toast('This is a sample year. Your own planner is untouched.'); }, endsample: () => { if (!mine) return; S = mine; mine = null; memo = null; V = today(); M = monthOf(V); applyMood(); go(S.started ? 'today' : 'welcome', { top: 1, now: true }); },
-  wipe: () => { if (mine) return ACT.endsample(); UI.ask('Start over?', 'This clears your habits, days, goals, money and board. It cannot be undone, so download a backup first if you might want them.', 'Clear everything', () => { const gone = Object.keys(S.photos); S = blank(); memo = null; Store.all(gone); Store.flush(); V = today(); M = monthOf(V); go('welcome', { top: 1, now: true }); }); }
+  signin: () => Account.enter(), signout: () => UI.ask('Sign out?', 'Your planner stays on this device and in your account. New changes here are not sent until you sign in again.', 'Sign out', () => Account.leave()),
+  wipe: () => { if (mine) return ACT.endsample(); UI.ask('Start over?', 'This clears your habits, days, goals, money and board' + (Account.state === 'in' ? ', here and in your account' : '') + '. It cannot be undone, so download a backup first if you might want them.', 'Clear everything', () => { const gone = Object.keys(S.photos); S = blank(); memo = null; Store.all(gone); Store.flush(); V = today(); M = monthOf(V); go('welcome', { top: 1, now: true }); }); }
 };
 const picked = () => S.board.find(e => e.id === pick);
 const plansAgain = () => { if (P === 'today') swap('#deck', DECK.plan()); else if (P === 'calendar') { const f = document.activeElement?.dataset?.k; render(); if (f) $(`[data-k="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); } };
@@ -1068,7 +1125,7 @@ let known = 0; const clock = () => { const t = today(); if (t !== known) { const
 /* ============ start ============ */
 Store.load(); V = known = today(); M = monthOf(V); document.documentElement.dataset.mood = moodNow(); document.documentElement.classList.toggle('calm', calm()); Scene.start(moodNow()); Scene.still(calm());
 { const p = location.hash.slice(1); P = !S.started ? 'welcome' : PAGES[p] && p !== 'welcome' ? p : 'today'; }
-const begin = () => { app.hidden = false; $('#loading')?.remove(); render({ now: true, top: 1 }); }; const wait = Store.connect();
+const begin = () => { app.hidden = false; $('#loading')?.remove(); render({ now: true, top: 1 }); }; const wait = Store.connect(); Account.resume();
 if (S.started || !self.claude?.use) begin(); else { $('#loading').hidden = false; wait.then(() => { P = S.started ? 'today' : 'welcome'; begin(); applyMood(); }); }
 document.fonts?.ready.then(() => { if (P === 'goals') liftGoals(true); Balloon.layout(); });
 
