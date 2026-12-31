@@ -724,7 +724,7 @@ function sampleYear() {
 
 /* ============ your own database: Google sign-in and Firestore ============ */
 /* The web config is public by design. Who may read or write is decided by firestore.rules. */
-const FIREBASE = null;
+const FIREBASE = { apiKey: 'AIzaSyCwiJZbeUsuJNR5F0jVsQs7uS3i3r3jsdo', authDomain: 'planner2027-90caa.firebaseapp.com', projectId: 'planner2027-90caa', storageBucket: 'planner2027-90caa.firebasestorage.app', messagingSenderId: '606160862547', appId: '1:606160862547:web:20552a24777331600c75a6' };
 const Account = (() => {
   const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-', FLAG = 'sky2027-cloud', can = !!FIREBASE && !self.claude && /^https?:$/.test(location.protocol);
   let lib = null, opening = null, user = null, state = 'out'; const mark = v => { try { v ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG); } catch { } }, marked = () => { try { return !!localStorage.getItem(FLAG); } catch { return false; } };
